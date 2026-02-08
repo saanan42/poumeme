@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Handwritten Crystal';
+  src: url('https://ext.same-assets.com/2724122922/4167433853.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --background: #efd5b7;
+  --foreground: #33251a;
+  --card-bg: #f5e6d3;
+  --button-primary: #c45d3e;
+  --button-hover: #b04830;
+  --marquee-bg: #e8c4a0;
+  --footer-bg: #d4b896;
+  --border-color: #33251a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Handwritten Crystal', cursive, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+  }
+}
+
+/* Scrolling marquee animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 20s linear infinite;
+}
+
+/* Card with hand-drawn border effect */
+.hand-drawn-card {
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.hand-drawn-card::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  pointer-events: none;
+  transform: rotate(0.5deg);
+}
+
+/* Download button styles */
+.download-btn {
+  background-color: var(--button-primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Handwritten Crystal', cursive, sans-serif;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.download-btn:hover {
+  background-color: var(--button-hover);
+}
+
+/* Social link cards */
+.social-card {
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.social-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 4px 4px 0 var(--border-color);
+}
+
+/* Token address box */
+.token-address-box {
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+/* Video card */
+.video-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  position: relative;
+}
+
+.video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
